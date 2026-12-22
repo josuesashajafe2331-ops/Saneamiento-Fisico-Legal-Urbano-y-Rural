@@ -1,0 +1,232 @@
+{% extends "layouts/app.html" %}
+
+{% block title %}Contacto | SANEAR S.A.C Saneamiento Físico Legal{% endblock %}
+
+{% block content %}
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-3 fw-bold mb-3">Contacto</h1>
+                    <p class="lead text-white-50 mb-4">Estamos aquí para ayudarte. Contáctanos y te responderemos a la brevedad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info & Form -->
+    <section class="section-padding" style="background: var(--crema);">
+        <div class="container">
+            <div class="row g-5">
+
+                <!-- Contact Information -->
+                <div class="col-lg-5">
+                    <h2 class="display-6 fw-bold mb-4">Información de Contacto</h2>
+                    <p class="lead text-muted mb-5">
+                        Completa el formulario o utiliza cualquiera de nuestros canales de comunicación. Estamos
+                        disponibles para atenderte.
+                    </p>
+
+                    <div class="contact-info-item mb-4">
+                        <div class="d-flex align-items-start">
+                            <div class="contact-icon me-3"><i class="bi bi-geo-alt-fill"></i></div>
+                            <div>
+                                <h5 class="mb-2">Dirección</h5>
+                                <p class="text-muted mb-0"><a href="https://www.google.com/maps/search/?api=1&query=Jr.+Carabaya+1128%2C+Lima%2C+Peru" target="_blank" rel="noopener">Jr. Carabaya 1128, Oficina 216<br>Lima, Perú</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item mb-4">
+                        <div class="d-flex align-items-start">
+                            <div class="contact-icon me-3"><i class="bi bi-telephone-fill"></i></div>
+                            <div>
+                                <h5 class="mb-2">Teléfonos</h5>
+                                <p class="text-muted mb-0">
+                                    <a href="https://wa.me/51987654321" target="_blank" rel="noopener">+51 987 654 321</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item mb-4">
+                        <div class="d-flex align-items-start">
+                            <div class="contact-icon me-3"><i class="bi bi-envelope-fill"></i></div>
+                            <div>
+                                <h5 class="mb-2">Correo Electrónico</h5>
+                                <p class="text-muted mb-0">
+                                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanear.fisico.legal@gmail.com" target="_blank" rel="noopener">sanear.fisico.legal@gmail.com</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item mb-4">
+                        <div class="d-flex align-items-start">
+                            <div class="contact-icon me-3"><i class="bi bi-clock-fill"></i></div>
+                            <div>
+                                <h5 class="mb-2">Horario de Atención</h5>
+                                <p class="text-muted mb-0">
+                                    Lunes a Viernes: 9:00 am - 5:00 pm<br>
+                                    Sábados: 9:00 am - 1:00 pm
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <h5 class="mb-3">Síguenos en Redes Sociales</h5>
+                        <div class="social-links">
+                            <a href="https://youtube.com/@SaneamientoFL" target="_blank" class="social-link" title="YouTube"><i class="bi bi-youtube"></i></a>
+<a href="https://facebook.com/SaneamientoFL" target="_blank" class="social-link" title="Facebook">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="https://wa.me/51987654321" target="_blank" class="social-link" title="WhatsApp">
+                                <i class="bi bi-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="col-lg-7">
+                    <div class="service-detail-section" id="formulario">
+                        <h3 class="mb-4">Envíanos un Mensaje</h3>
+
+                        {% if exito %}
+                            <div class="alert alert-success d-flex align-items-center" role="alert">
+                                <i class="bi bi-check-circle-fill me-2"></i>
+                                <div>{{ exito }}</div>
+                            </div>
+                        {% endif %}
+
+                        {% if error %}
+                            <div class="alert alert-danger d-flex align-items-center" role="alert">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                <div>{{ error }}</div>
+                            </div>
+                        {% endif %}
+
+                        {% if errors %}
+                            <div class="alert alert-danger" role="alert">
+                                Revisa los campos marcados en rojo e inténtalo de nuevo.
+                            </div>
+                        {% endif %}
+
+                        {% if usuario and not usuario.es_admin %}<form id="contactForm" method="POST" action="{{ url_for('enviar_contacto') }}" novalidate>
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="nombre" class="form-label">Nombre Completo *</label>
+                                    <input type="text" class="form-control {% if errors.nombre %} is-invalid {% endif %}"
+                                        id="nombre" name="nombre" value="{{ old.nombre }}" required>
+                                    {% if errors.nombre %}
+                                        <div class="invalid-feedback">{{ errors.nombre }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="apellido" class="form-label">Apellido *</label>
+                                    <input type="text" class="form-control {% if errors.apellido %} is-invalid {% endif %}"
+                                        id="apellido" name="apellido" value="{{ old.apellido }}" required>
+                                    {% if errors.apellido %}
+                                        <div class="invalid-feedback">{{ errors.apellido }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Correo Electrónico *</label>
+                                    <input type="email" class="form-control {% if errors.email %} is-invalid {% endif %}"
+                                        id="email" name="email" value="{{ old.email }}" required>
+                                    {% if errors.email %}
+                                        <div class="invalid-feedback">{{ errors.email }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="telefono" class="form-label">Teléfono / Celular *</label>
+                                    <input type="tel" class="form-control {% if errors.telefono %} is-invalid {% endif %}"
+                                        id="telefono" name="telefono" value="{{ old.telefono }}" required>
+                                    {% if errors.telefono %}
+                                        <div class="invalid-feedback">{{ errors.telefono }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-12">
+                                    <label for="asunto" class="form-label">Asunto *</label>
+                                    <select class="form-select {% if errors.asunto %} is-invalid {% endif %}" id="asunto"
+                                        name="asunto" required>
+                                        <option value="" disabled {{ '' if old.asunto else 'selected' }}>Seleccione un asunto</option>
+                                        {% for clave, texto in asuntos.items() %}
+                                            <option value="{{ clave }}" {{ 'selected' if old.asunto == clave else '' }}>
+                                                {{ texto }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                    {% if errors.asunto %}
+                                        <div class="invalid-feedback">{{ errors.asunto }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-12">
+                                    <label for="mensaje" class="form-label">Mensaje *</label>
+                                    <textarea class="form-control {% if errors.mensaje %} is-invalid {% endif %}" id="mensaje"
+                                        name="mensaje" rows="5" required>{{ old.mensaje }}</textarea>
+                                    {% if errors.mensaje %}
+                                        <div class="invalid-feedback">{{ errors.mensaje }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input {% if errors.privacidad %} is-invalid {% endif %}"
+                                            type="checkbox" id="privacidad" name="privacidad" value="1"
+                                            {{ 'checked' if old.privacidad else '' }} required>
+                                        <label class="form-check-label" for="privacidad">
+                                            Acepto la política de privacidad y el tratamiento de mis datos personales *
+                                        </label>
+                                        {% if errors.privacidad %}
+                                            <div class="invalid-feedback">{{ errors.privacidad }}</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                                        <i class="bi bi-send-fill me-2"></i> Enviar Mensaje
+                                    </button>
+                                </div>
+                            </div>
+                        </form>{% elif usuario %}<p>Las consultas se responden desde el <a href="{{ url_for('panel') }}">Panel</a>.</p>
+{% else %}<p>Para enviar una consulta necesitas una cuenta.</p>
+<a class="btn btn-primary" href="{{ url_for('ingresar', next=request.full_path) }}">Iniciar sesión</a>
+<a class="btn btn-outline-secondary" href="{{ url_for('registro', next=request.full_path) }}">Registrarme</a>{% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section-padding" style="background: var(--beige);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Ubicación</span>
+                <h2 class="section-title">Visítanos en Nuestras Oficinas</h2>
+            </div>
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.8788771832965!2d-77.03561032405064!3d-12.051853891997373!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c915c1afeeb5%3A0x6fbe5eee206a089d!2sConsultoria%20Magister!5e0!3m2!1ses-419!2spe!4v1792083456407!5m2!1ses-419!2spe"
+                    width="100%"
+                    height="450"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin">
+                </iframe>
+            </div>
+            <div class="text-center mt-4">
+                <p class="text-muted small">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Revisa el mapa y solicita tu servicio
+                </p>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
