@@ -1,0 +1,69 @@
+{% extends "layouts/app.html" %}
+{% block title %}{{ 'Crear cuenta' if registro else 'Iniciar sesión' }} | Saneamiento Físico Legal Urbano y Rural{% endblock %}
+{% block styles %}<style>.footer{display:none}</style>{% endblock %}
+{% block content %}
+<!-- Mismo fondo que la página de inicio -->
+<div id="fondoAcceso" class="carousel slide carousel-fade acceso-fondo" data-bs-ride="carousel" data-bs-interval="4000" data-bs-pause="false" aria-hidden="true">
+    <div class="carousel-inner">
+        {% for n in (1, 2, 3) %}
+        <div class="carousel-item {{ 'active' if loop.first else '' }}">
+            <img src="{{ url_for('static', filename='img/hero-%d.jpg' % n) }}" alt="">
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<main class="acceso">
+    <form method="post" class="acceso-caja">
+        <h1>{{ 'Crear Cuenta' if registro else 'Iniciar Sesión' }}</h1>
+        <p class="acceso-texto">{{ 'Regístrese para realizar seguimiento a sus solicitudes y consultas.' if registro else 'Ingrese para realizar seguimiento a sus solicitudes y consultas.' }}</p>
+        {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        {% if registro %}
+        <label class="form-label" for="nombre">Nombre Completo</label>
+        <input id="nombre" name="nombre" class="form-control" maxlength="100" autocomplete="name" value="{{ request.form.get('nombre', '') }}" required>
+        {% endif %}
+
+        <label class="form-label" for="email">Correo Electrónico</label>
+        <input id="email" type="email" name="email" class="form-control" maxlength="150" autocomplete="email" value="{{ request.form.get('email', '') }}" required>
+
+        <label class="form-label" for="clave">Contraseña{% if registro %} (mínimo 8 caracteres){% endif %}</label>
+        <div class="campo-clave">
+            <input id="clave" type="password" name="clave" class="form-control" required {% if registro %}minlength="8" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}>
+            <button type="button" class="ver-clave" aria-controls="clave" aria-label="Mostrar contraseña" aria-pressed="false"><i class="bi bi-eye"></i></button>
+        </div>
+
+        {% if registro %}
+        <label class="form-label" for="clave2">Confirmar Contraseña</label>
+        <div class="campo-clave">
+            <input id="clave2" type="password" name="clave2" class="form-control" minlength="8" autocomplete="new-password" required>
+            <button type="button" class="ver-clave" aria-controls="clave2" aria-label="Mostrar contraseña" aria-pressed="false"><i class="bi bi-eye"></i></button>
+        </div>
+        {% endif %}
+
+        {% if registro %}
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="privacidad" name="privacidad" required>
+            <label class="form-check-label" for="privacidad">Acepto la <a href="{{ url_for('privacidad') }}" target="_blank">Política de Privacidad</a></label></div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary acceso-enviar">{{ 'Crear Cuenta' if registro else 'Iniciar Sesión' }}</button>
+        <p class="acceso-cambio">
+            {{ '¿Ya tiene una cuenta?' if registro else '¿No tiene una cuenta?' }}
+            <a href="{{ url_for('ingresar' if registro else 'registro', next=request.args.get('next')) }}">{{ 'Iniciar sesión' if registro else 'Crear una cuenta' }}</a>
+        </p>
+    </form>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll('.ver-clave').forEach(boton => boton.addEventListener('click', () => {
+    const campo = document.getElementById(boton.getAttribute('aria-controls'));
+    const ver = campo.type === 'password';
+    campo.type = ver ? 'text' : 'password';
+    boton.setAttribute('aria-pressed', ver);
+    boton.setAttribute('aria-label', ver ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    boton.firstElementChild.className = ver ? 'bi bi-eye-slash' : 'bi bi-eye';
+}));
+</script>
+{% endblock %}
