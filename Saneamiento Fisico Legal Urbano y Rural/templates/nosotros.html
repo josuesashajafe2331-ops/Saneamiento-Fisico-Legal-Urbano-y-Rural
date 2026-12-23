@@ -1,0 +1,321 @@
+{% extends "layouts/app.html" %}
+
+{% block title %}Sobre Nosotros | Saneamiento Físico Legal Urbano y Rural{% endblock %}
+
+{% block styles %}
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+
+    <!-- Page Header -->
+    <section class="page-header" style="--header-img: url('{{ url_for('static', filename='img/saneamiento-urbania.jpg') }}');">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-3 fw-bold mb-3">Sobre Nosotros</h1>
+                    <p class="lead text-white-50 mb-4">Conoce nuestra historia, valores y el equipo que hace posible tu tranquilidad</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiénes Somos -->
+    <section class="section-padding" style="background: var(--crema);">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="about-image-wrapper">
+                        <img src="https://res.cloudinary.com/do4wp8rrt/image/upload/v1738702537/bienes-raices/temp_image_0064628786.jpg"
+                            alt="Quiénes Somos" class="img-fluid"
+                            onerror="this.onerror=null; this.src='{{ url_for('static', filename='img/saneamiento-fisico-legal-predios-urbania.png') }}'">
+                        <div class="experience-badge">
+                            <span class="years">15+</span>
+                            <span class="text">Años de<br>Experiencia</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <h6>Quiénes Somos</h6>
+                        <h2>Excelencia en el Sector Legal</h2>
+                        <p class="lead">
+                            Saneamiento Físico Legal Urbano y Rural es una empresa líder especializada en brindar
+                            soluciones integrales en el ámbito de servicios integrales, legal y tecnológico.
+                        </p>
+                        <p class="text-muted">
+                            Somos un equipo de arquitectos, abogados e ingenieros, nos hemos dedicado a ofrecer un
+                            servicio personalizado y de alta calidad, combinando la experiencia de nuestro equipo
+                            multidisciplinario con las últimas tecnologías y automatización de procesos.
+                        </p>
+                        <p class="text-muted">
+                            Nuestro enfoque se centra en la satisfacción del cliente, la tranquilidad en cada
+                            transacción y el compromiso con la excelencia. Contamos con áreas especializadas en
+                            saneamiento físico-legal y asesoría jurídica.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Misión y Visión -->
+    <section class="section-padding" style="background: var(--beige); position: relative; overflow: hidden;">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Nuestros Fundamentos</span>
+                <h2 class="section-title">Misión y Visión</h2>
+                <p class="section-description">Los pilares que guían cada decisión y cada acción en nuestra empresa</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card-mision-vision">
+                        <div class="card-header bg-primary text-white">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-bullseye display-4 me-3"></i>
+                                <div>
+                                    <h3 class="mb-0 text-white">Nuestra Misión</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="fs-5 mb-4 text-muted">
+                                Nuestra empresa Saneamiento Físico Legal Urbano y Rural tiene la misión de proveer servicios profesionales
+                                para operaciones de levantamiento de planos y regularizaciones de propiedades
+                            </p>
+                            <ul class="list-unstyled">
+                                <li class="mb-3"><i class="bi bi-check-circle-fill text-gold me-2"></i>Un equipo profesional especializado y en constante capacitación</li>
+                                <li class="mb-3"><i class="bi bi-check-circle-fill text-gold me-2"></i>Tecnología innovadora con inteligencia artificial</li>
+                                <li class="mb-3"><i class="bi bi-check-circle-fill text-gold me-2"></i>Compromiso con la ética y responsabilidad social</li>
+                                <li><i class="bi bi-check-circle-fill text-gold me-2"></i>Superación constante de las expectativas del cliente</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card-mision-vision">
+                        <div class="card-header bg-gold text-dark">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-eye display-4 me-3"></i>
+                                <div>
+                                    <h3 class="mb-0">Nuestra Visión</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="fs-5 mb-4 text-muted">
+                                Nuestra empresa Saneamiento Físico Legal Urbano y Rural busca ser reconocida como la mejor opción del mercado peruano
+                                para las operaciones
+                            </p>
+                            <ul class="list-unstyled">
+                                <li class="mb-3"><i class="bi bi-star-fill text-gold me-2"></i>Excelencia en saneamiento físico-legal</li>
+                                <li class="mb-3"><i class="bi bi-star-fill text-gold me-2"></i>Innovación tecnológica con inteligencia artificial</li>
+                                <li class="mb-3"><i class="bi bi-star-fill text-gold me-2"></i>Servicio al cliente excepcional y personalizado</li>
+                                <li class="mb-3"><i class="bi bi-star-fill text-gold me-2"></i>Confianza y lealtad de nuestros clientes</li>
+                                <li><i class="bi bi-star-fill text-gold me-2"></i>Impacto positivo en el desarrollo urbano y social</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="section-padding" style="background: var(--crema);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Nuestros Valores</span>
+                <h2 class="section-title">Principios que Nos Guían</h2>
+                <p class="section-description">Los valores fundamentales que definen nuestra cultura empresarial y nuestra forma de trabajar</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="value-card-container">
+                        <div class="value-icon-large"><i class="bi bi-shield-fill-check"></i></div>
+                        <h4>Integridad</h4>
+                        <p class="text-muted">Actuamos con honestidad, transparencia y ética en todas nuestras operaciones y relaciones comerciales.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card-container">
+                        <div class="value-icon-large"><i class="bi bi-star-fill"></i></div>
+                        <h4>Excelencia</h4>
+                        <p class="text-muted">Buscamos la máxima calidad en cada servicio, superando constantemente las expectativas de nuestros clientes.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card-container">
+                        <div class="value-icon-large"><i class="bi bi-people-fill"></i></div>
+                        <h4>Compromiso</h4>
+                        <p class="text-muted">Nos dedicamos plenamente a cumplir con nuestros clientes y con el desarrollo de nuestra comunidad.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card-container">
+                        <div class="value-icon-large"><i class="bi bi-lightbulb-fill"></i></div>
+                        <h4>Innovación</h4>
+                        <p class="text-muted">Implementamos constantemente nuevas tecnologías y metodologías para mejorar nuestros servicios.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card-container">
+                        <div class="value-icon-large"><i class="bi bi-calendar-check-fill"></i></div>
+                        <h4>Responsabilidad</h4>
+                        <p class="text-muted">Asumimos con seriedad cada compromiso adquirido, cumpliendo plazos y estándares de calidad.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card-container">
+                        <div class="value-icon-large"><i class="bi bi-heart-fill"></i></div>
+                        <h4>Pasión</h4>
+                        <p class="text-muted">Amamos lo que hacemos y transmitimos esa energía positiva en cada proyecto que emprendemos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estructura Organizacional -->
+    <section class="section-padding" style="background: var(--beige);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Nuestro Equipo</span>
+                <h2 class="section-title">Estructura Organizacional</h2>
+                <p class="section-description">Contamos con áreas especializadas para brindarte un servicio integral y de calidad</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="org-card-container">
+                        <div class="org-icon-large"><i class="bi bi-file-earmark-text-fill"></i></div>
+                        <h4 class="mb-3">Saneamiento Físico-Legal</h4>
+                        <p class="text-muted mb-3">Regularización de propiedades, titulación, independizaciones, rectificación de áreas y saneamiento documental completo.</p>
+                        <ul class="list-unstyled small text-start">
+                            <li><i class="bi bi-check text-gold me-2"></i>Inspección técnica de campo</li>
+                            <li><i class="bi bi-check text-gold me-2"></i>Revisión legal exhaustiva</li>
+                            <li><i class="bi bi-check text-gold me-2"></i>Trámites registrales completos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Salto de fila: Saneamiento queda solo y centrado arriba -->
+                <div class="w-100 m-0 d-none d-md-block"></div>
+
+                <div class="col-md-4">
+                    <div class="org-card-container">
+                        <div class="org-icon-large"><i class="bi bi-briefcase-fill"></i></div>
+                        <h4 class="mb-3">Abogados</h4>
+                        <p class="text-muted mb-3">Asesoría legal especializada en derecho inmobiliario, contractual, registral y procesal.</p>
+                        <ul class="list-unstyled small text-start">
+                            <li><i class="bi bi-check text-gold me-2"></i>Elaboración de contratos</li>
+                            <li><i class="bi bi-check text-gold me-2"></i>Procesos judiciales</li>
+                            <li><i class="bi bi-check text-gold me-2"></i>Defensa legal integral</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="org-card-container">
+                        <div class="org-icon-large"><i class="fa-solid fa-vest"></i></div>
+                        <h4 class="mb-3">Arquitectos</h4>
+                        <p class="text-muted mb-3">Soporte técnico, gestión de sistemas, mantenimiento de equipos y infraestructura tecnológica.</p>
+                        <ul class="list-unstyled small text-start">
+                            <li><i class="bi bi-check text-gold me-2"></i>Soporte IT especializado</li>
+                            <li><i class="bi bi-check text-gold me-2"></i>Redes y seguridad informática</li>
+                            <li><i class="bi bi-check text-gold me-2"></i>Mantenimiento preventivo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="org-card-container">
+                        <div class="org-icon-large"><i class="fa-solid fa-helmet-safety"></i></div>
+                        <h4 class="mb-3">Ingenieros</h4>
+                        <p class="text-muted mb-3">Estrategias de promoción, publicidad digital, branding y posicionamiento de marca en el mercado.</p>
+                        <ul class="list-unstyled small text-start">
+                            <li><i class="bi bi-check text-gold me-2"></i>Marketing digital avanzado</li>
+                            <li><i class="bi bi-check text-gold me-2"></i>Gestión de redes sociales</li>
+                            <li><i class="bi bi-check text-gold me-2"></i>Campañas publicitarias</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Directivos -->
+    <section class="section-padding" style="background: var(--crema);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Liderazgo</span>
+                <h2 class="section-title">Nuestros Directivos</h2>
+                <p class="section-description">Profesionales con amplia experiencia liderando nuestro equipo hacia el éxito</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <!-- Director Ejecutivo -->
+                <div class="col-lg-6 col-md-6">
+                    <div class="team-card-container">
+                        <img src="{{ url_for('static', filename='img/IMAGEN DEL GERENTE 2.png') }}" alt="Director Ejecutivo"
+                            onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600'">
+                        <div class="team-card-content">
+                            <h4 class="mb-1">Director Ejecutivo</h4>
+                            <p class="text-gold fw-semibold mb-3">Liderazgo Estratégico</p>
+                            <p class="text-muted mb-3">
+                                Profesional con más de 20 años de experiencia en el sector saneamiento, legalizaciones y Levantamientos.
+                                Su visión innovadora ha permitido la transformación digital de la empresa y la
+                                implementación de tecnologías de punta que nos posicionan como líderes en el mercado.
+                            </p>
+                            <div>
+                                <span class="badge bg-primary me-1">Liderazgo</span>
+                                <span class="badge bg-primary me-1">Estrategia</span>
+                                <span class="badge bg-primary">Innovación</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gerente General -->
+                <div class="col-lg-6 col-md-6">
+                    <div class="team-card-container">
+                        <img src="{{ url_for('static', filename='img/copiadieguito.jpeg') }}" alt="Gerente General"
+                            onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600'">
+                        <div class="team-card-content">
+                            <h4 class="mb-1">Gerente General</h4>
+                            <p class="text-gold fw-semibold mb-3">Gestión Operativa</p>
+                            <p class="text-muted mb-3">
+                                Experto arquitecto en gestión empresarial y administración de proyectos inmobiliarios. Su capacidad
+                                de organización y orientación al cliente han sido clave para el crecimiento sostenido y
+                                la consolidación de la empresa en el mercado nacional.
+                            </p>
+                            <div>
+                                <span class="badge bg-primary me-1">Gestión</span>
+                                <span class="badge bg-primary me-1">Operaciones</span>
+                                <span class="badge bg-primary">Calidad</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="display-5 fw-bold text-white mb-3">¿Quieres Conocer Más Sobre Nosotros?</h2>
+                    <p class="lead text-white-50 mb-0">Estamos aquí para responder todas tus preguntas y brindarte la mejor asesoría.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                    <a href="{{ url_for('contacto') }}" class="btn btn-gold btn-lg">Contáctanos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
