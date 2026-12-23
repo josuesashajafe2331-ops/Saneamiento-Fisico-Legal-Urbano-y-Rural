@@ -1,0 +1,114 @@
+{% extends "layouts/app.html" %}
+{% block title %}{{ titulo }} | Saneamiento Físico Legal Urbano y Rural{% endblock %}
+{% block styles %}<style>
+.chat{display:flex;flex-direction:column;gap:.75rem;background:#fff;border:1px solid #d9e2dc;border-top:4px solid #d4a514;border-radius:14px;padding:1rem}
+.chat-cab{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;border-bottom:1px solid #e5ebe7;padding-bottom:.75rem}
+.chat-avatar,.chat-mini{display:grid;place-items:center;flex:none;border-radius:50%;background:#0f3d24;color:#e0b000}
+.chat-avatar{width:44px;height:44px}.chat-mini{width:30px;height:30px}
+.chat-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.5rem}
+.chat-ficha{display:flex;gap:.6rem;align-items:center;border:1px solid #d9e2dc;border-radius:8px;padding:.5rem .7rem;overflow-wrap:anywhere;min-width:0}
+.chat-ficha i{color:#b58b00;font-size:1.2rem}.chat-ficha span{white-space:pre-wrap}.chat-ficha small{display:block;color:#6b756f}
+.chat-msgs{height:calc(42vh / var(--z, 1));overflow:auto;background:#f1f5f2;border-radius:10px;padding:.8rem}
+.chat-fila{display:flex;gap:.5rem;align-items:flex-end;margin-bottom:.7rem}.chat-fila.propio{flex-direction:row-reverse}
+.chat-burbuja{max-width:78%;background:#fff;border-radius:12px;padding:.5rem .75rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-burbuja small{display:block;opacity:.65;font-size:.72rem}.propio .chat-burbuja{background:#1b4d2e;color:#fff}
+.chat-vacio{height:100%;display:grid;place-content:center;text-align:center;color:#6b756f}.chat-vacio i{font-size:2.6rem}
+.chat-rapidas{display:flex;flex-wrap:wrap;gap:.4rem}.chat-rapidas[hidden]{display:none}
+.chat-rapidas button{background:#fff;border:1px solid #1b4d2e;color:#1b4d2e;border-radius:20px;padding:.3rem .8rem;font-size:.85rem}
+.chat-lista{max-height:calc(60vh / var(--z, 1));overflow:auto}.chat-lista .active{background:#1b4d2e;border-color:#1b4d2e}
+.chat-datos[hidden],.chat form[hidden]{display:none!important}
+</style>{% endblock %}
+{% block content %}
+<main class="container" style="padding-top:150px;padding-bottom:40px">
+<h1 class="mb-3">{{ titulo }}</h1>
+<div class="nav nav-pills gap-2 mb-3">
+ <button type="button" class="btn btn-outline-success" data-tipo="consulta">Consultas</button>
+ <button type="button" class="btn btn-outline-success" data-tipo="reclamo">Reclamaciones</button>
+</div>
+<div class="row g-3">
+ <div class="col-md-4"><div id="lista" class="list-group chat-lista"></div></div>
+ <div class="col-md-8"><section class="chat">
+  <header class="chat-cab"><span class="chat-avatar"><i class="bi bi-hammer"></i></span>
+   <div class="me-auto"><strong>{{ 'Atención al cliente' if usuario.es_admin else 'Saneamiento Físico Legal Urbano y Rural' }}</strong><div id="estado" class="small">Elige un mensaje</div></div>
+   {% if usuario.es_admin %}<button id="cerrar" class="btn btn-primary btn-sm" hidden><i class="bi bi-check2-circle"></i> Finalizar chat</button>
+   {% else %}<button id="solicitar" class="btn btn-outline-success btn-sm" hidden></button>{% endif %}
+  </header>
+  {% if usuario.es_admin %}<button id="ver" type="button" class="btn btn-link btn-sm align-self-start p-0" hidden></button>
+  <div id="datos" class="chat-datos"></div>{% endif %}
+  <div id="msgs" class="chat-msgs"></div>
+  <div id="rapidas" class="chat-rapidas" hidden></div>
+  <form id="f" class="d-flex gap-2" hidden><input id="t" class="form-control" maxlength="2000" placeholder="Escribe tu mensaje" aria-label="Mensaje"><button class="btn btn-primary px-3" aria-label="Enviar"><i class="bi bi-send-fill"></i></button></form>
+  {% if not usuario.es_admin %}<a class="small text-center" href="https://wa.me/51933321103" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> ¿Prefieres WhatsApp? Continúa por ahí</a>{% endif %}
+ </section></div>
+</div></main>
+{% endblock %}
+{% block scripts %}
+<script>
+const $=id=>document.getElementById(id), staff={{ 'true' if usuario.es_admin else 'false' }};
+const H={'X-CSRFToken':'{{ csrf_token() }}','Content-Type':'application/json'};
+let actual=Number(location.hash.slice(1))||0, chats=[], vistos='', abierto=0, pestana=null;
+for(const b of document.querySelectorAll('[data-tipo]'))b.onclick=()=>{pestana=b.dataset.tipo;actual=0;abierto=0;history.replaceState(null,'',location.pathname);actualizar()};
+function nodo(tag,clase,texto){const e=document.createElement(tag);e.className=clase;e.textContent=texto;return e}
+function icono(n){const i=document.createElement('i');i.className='bi bi-'+n;return i}
+function hora(f){return new Date(f).toLocaleString('es-PE',{timeZone:'America/Lima',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}
+function burbuja(m){
+  const propio=m.staff===staff, fila=nodo('div','chat-fila'+(propio?' propio':''),''), av=nodo('span','chat-mini',''), caja=nodo('div','chat-burbuja','');
+  av.append(icono(m.staff?'headset':'person-fill'));
+  caja.append(nodo('div','',m.texto),nodo('small','',(m.staff?'Staff':'Cliente')+(m.fecha?', '+hora(m.fecha):'')));
+  fila.append(av,caja);return fila}
+function vacio(ic,texto){const d=nodo('div','chat-vacio','');d.append(icono(ic),nodo('p','',texto));return d}
+function pintar(ms){
+  const k=actual+':'+ms.length; if(k===vistos)return; vistos=k;
+  const filas=ms.map(burbuja);
+  if(!staff&&!ms.some(m=>m.staff))filas.push(burbuja({staff:true,texto:'Recibimos tu mensaje. Un asesor de Saneamiento Físico Legal Urbano y Rural te responderá por este chat.'}));
+  if(!ms.length)filas.push(vacio('archive','El chat se borró al finalizar. La hoja queda en los datos del cliente.'));
+  $('msgs').replaceChildren(...filas); $('msgs').scrollTop=$('msgs').scrollHeight;
+}
+let oculto=false;
+try{oculto=localStorage.getItem('ocultarDatos')==='1'}catch(e){}
+function verDatos(hay){if(!staff)return;$('ver').hidden=!hay;$('datos').hidden=!hay||oculto;
+  $('ver').replaceChildren(icono(oculto?'eye':'eye-slash'),oculto?' Mostrar datos del cliente':' Ocultar datos del cliente')}
+if(staff)$('ver').onclick=()=>{oculto=!oculto;try{localStorage.setItem('ocultarDatos',oculto?'1':'0')}catch(e){}verDatos(true)};
+function fichas(c){
+  if(!staff)return; verDatos(true);
+  const d=[['folder2-open','Servicio',c.asunto],['telephone','Teléfono',c.telefono],['envelope','Correo',c.email]];
+  if(staff)d.unshift(['person','Cliente',c.nombre]);
+  for(const [t,v] of Object.entries(c.detalle))if(!['Nombre','Correo','Detalle'].includes(t))d.push(['card-text',t,v]);
+  if(c.tipo==='reclamo'&&c.detalle.Correo)d.push(['envelope-at','Correo para la respuesta',c.detalle.Correo]);
+  $('datos').replaceChildren(...d.map(([ic,t,v])=>{const f=nodo('div','chat-ficha',''),x=nodo('div','','');x.append(nodo('small','',t),nodo('span','',v));f.append(icono(ic),x);return f}));
+}
+for(const texto of staff?['¿Podría darnos más detalles?','¿Qué documentos tiene del predio?','Le llamaremos para coordinar.']:['¿Qué documentos necesito?','Quiero una cotización','Deseo agendar una llamada']){
+  const b=nodo('button','',texto);b.type='button';b.onclick=()=>{$('t').value=texto;$('t').focus()};$('rapidas').append(b)}
+$('msgs').append(vacio('chat-square-text','Elige una opción para ver la conversación.'));
+async function actualizar(){
+  const r=await fetch('/api/chats'); if(!r.ok)return; chats=await r.json();
+  if(pestana===null)pestana=(chats.find(c=>c.id===actual)||chats[0]||{}).tipo||'consulta';
+  for(const b of document.querySelectorAll('[data-tipo]'))b.classList.toggle('active',b.dataset.tipo===pestana);
+  const visibles=chats.filter(c=>c.tipo===pestana);
+  $('lista').replaceChildren(...visibles.map(c=>{const b=nodo('button','list-group-item list-group-item-action'+(c.id===actual?' active':''),
+      (staff?c.nombre+': ':'')+(c.tipo==='reclamo'?'N.º '+String(c.id).padStart(6,'0')+' '+c.detalle.Tipo+', ':'')+c.asunto+(c.cerrado?' (finalizado)':c.solicitado?' (pide cierre)':c.pendiente?' • nuevo':''));
+    b.onclick=()=>{actual=c.id;location.hash=c.id;actualizar()};return b}));
+  if(!visibles.length)$('lista').textContent='Aún no hay mensajes aquí.';
+  const c=chats.find(c=>c.id===actual);
+  if(!staff&&(!chats.length||(abierto===actual&&(!c||c.cerrado)))){location.replace('{{ url_for("contacto") }}'+(abierto?'?finalizado=1#formulario':'#formulario'));return}
+  if(c&&!c.cerrado)abierto=c.id;
+  $('f').hidden=$('rapidas').hidden=!c||c.cerrado;
+  if(!staff){const b=$('solicitar');b.hidden=!c||c.cerrado;if(c){b.disabled=c.solicitado;b.textContent=c.solicitado?'Cierre solicitado':'Solicitar finalizar chat'}}
+  if(staff){$('cerrar').hidden=!c||c.cerrado;}
+  if(!c){$('estado').textContent='Elige un mensaje';if(staff){$('datos').replaceChildren();verDatos(false)}$('msgs').replaceChildren(vacio('chat-square-text','Elige una opción para ver la conversación.'));vistos='';return}
+  $('estado').textContent=c.cerrado?'Chat finalizado':c.solicitado?(staff?'El cliente pidió finalizar este chat':'Esperando que el staff cierre el chat'):'Conversación abierta';
+  fichas(c);
+  const m=await fetch('/api/chats/'+c.id); if(m.ok&&c.id===actual)pintar(await m.json());
+}
+$('f').onsubmit=async e=>{e.preventDefault();const texto=$('t').value.trim();if(!texto)return;
+  const r=await fetch('/api/chats/'+actual,{method:'POST',headers:H,body:JSON.stringify({texto})});
+  if(r.ok){$('t').value='';actualizar()}else alert('No se pudo enviar. Actualiza la página.')};
+if(!staff)$('solicitar').onclick=async()=>{
+  const r=await fetch(`/api/chats/${actual}/solicitar`,{method:'POST',headers:H});
+  if(r.ok)actualizar();else alert('No se pudo solicitar. Actualiza la página.')};
+if(staff)$('cerrar').onclick=async()=>{
+  if(!confirm(pestana==='reclamo'?'Al finalizar se borrará el chat. ¿Ya respondiste el reclamo?':'¿Finalizar y borrar este chat?'))return;
+  await fetch(`/api/chats/${actual}/cerrar`,{method:'POST',headers:H});actualizar()};
+(async function ciclo(){try{if(!document.hidden)await actualizar()}finally{setTimeout(ciclo,2500)}})();
+</script>
+{% endblock %}
